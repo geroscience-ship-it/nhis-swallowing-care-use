@@ -1,4 +1,4 @@
-# Care use among community-dwelling older US adults with swallowing difficulties: results from the 2022 and 2025 National Health Interview Survey
+# Health care use for swallowing difficulties among community-dwelling older US adults: results from the 2022 and 2025 National Health Interview Survey
 
 Analysis code and computed results for a pooled cross-sectional analysis of the
 2022 and 2025 National Health Interview Survey (NHIS).
