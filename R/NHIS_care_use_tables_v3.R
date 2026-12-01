@@ -1,6 +1,6 @@
 # =============================================================================
 # Care use among community-dwelling adults aged 65 years and older with
-# swallowing problems: NHIS 2022 and 2025
+# swallowing difficulties: NHIS 2022 and 2025
 #
 # Draft version 3 (19.11.2026): as version 2, plus reliability checks for the
 # proportions in Table 1 following the NCHS Data Presentation Standards for
@@ -97,6 +97,10 @@ read_year <- function(year) {
     communication = any_difficulty(d$COMDIFF_A),
 
     severe_alot = ifelse(d$VSLSWDIF_A %in% 2, 1, ifelse(d$VSLSWDIF_A %in% c(1, 3), 0, NA)),
+    sev3 = factor(ifelse(d$VSLSWDIF_A %in% 1, "ALittle",
+                  ifelse(d$VSLSWDIF_A %in% 3, "InBetween",
+                  ifelse(d$VSLSWDIF_A %in% 2, "ALot", NA))),
+                  levels = c("ALittle", "InBetween", "ALot")),
     duration7d  = ifelse(d$VSLSWDYS_A %in% 2:6, 1, ifelse(d$VSLSWDYS_A %in% 1, 0, NA)),
 
     other_vsl   = as.integer(voice %in% 1 | d$VSLSPYR_A %in% 1 | d$VSLLGYR_A %in% 1),
@@ -199,6 +203,8 @@ term_labels <- c(
   seeing = "Difficulty seeing", hearing = "Difficulty hearing",
   mobility = "Difficulty walking or climbing steps", communication = "Difficulty communicating",
   severe_alot = "Severity 'a lot' (ref. 'a little'/'somewhere in between')",
+  sev3InBetween = "Severity 'somewhere in between' (ref. 'a little')",
+  sev3ALot = "Severity 'a lot' (ref. 'a little')",
   duration7d = "Duration >=7 days (ref. <7 days)",
   age75 = "Age >=75 years (ref. 65-74)", educ_hs = "Education <= high school (ref. higher)",
   cog_any = "Dementia or any difficulty remembering/concentrating or communicating",
@@ -245,10 +251,10 @@ nchs_flag <- function(n, n_eff, df, lo, hi, p) {
 steps <- list(
   "Sample adults, NHIS 2022 and 2025"           = rep(TRUE, nrow(D)),
   "Aged 65 years and older (numeric age)"        = D$age >= 65 & D$age <= 85,
-  "Swallowing problems in the past 12 months"    = D$domain,
+  "Swallowing difficulties in the past 12 months"    = D$domain,
   "Valid response on care use"                   = D$domain & !is.na(D$care),
   "Complete data on all model variables"         = D$cc,
-  "Swallowing problems only"                     = D$cc_swal,
+  "Swallowing difficulties only"                 = D$cc_swal,
   "Self-reported interview"                      = D$cc_self)
 fig1 <- do.call(rbind, lapply(names(steps), function(s) { i <- steps[[s]] %in% TRUE
   data.frame(step = s, n = sum(i), n_2022 = sum(i & D$year == 2022), n_2025 = sum(i & D$year == 2025),
@@ -271,7 +277,7 @@ t1_vars <- c("Survey year 2025" = "year2025", "Age" = "age3", "Female" = "female
              "Difficulty remembering or concentrating" = "memory3",
              "Difficulty seeing" = "seeing", "Difficulty hearing" = "hearing",
              "Difficulty walking or climbing steps" = "mobility",
-             "Difficulty communicating" = "communication", "Severity 'a lot'" = "severe_alot",
+             "Difficulty communicating" = "communication", "Severity" = "sev3",
              "Duration >=7 days" = "duration7d",
              "Additional voice, speech, or language problems" = "other_vsl",
              "Self-reported interview" = "self_report")
@@ -335,11 +341,11 @@ write_table(t1, "Table_1", 1)
 # -----------------------------------------------------------------------------
 # Models
 # -----------------------------------------------------------------------------
-primary <- sequential(blocks,      des,                          "Table 2")
-swal    <- sequential(blocks_slim, subset(des_all, cc_swal),     "Table 2, swallowing problems only")
-ref     <- sequential(blocks_slim, des,                          "Table 2, analytic sample")
-selfrep <- sequential(blocks,      subset(des_all, cc_self),     "Table S4")
-cog3    <- sequential(blocks_cog3, des,                          "Table S5")
+primary <- sequential(blocks,      des,                          "Primary model")
+swal    <- sequential(blocks_slim, subset(des_all, cc_swal),     "Swallowing-specific outcome")
+ref     <- sequential(blocks_slim, des,                          "Reference model")
+selfrep <- sequential(blocks,      subset(des_all, cc_self),     "Self-reported interviews only")
+cog3    <- sequential(blocks_cog3, des,                          "Cognition in three categories")
 
 # -----------------------------------------------------------------------------
 # Table 2
@@ -371,7 +377,7 @@ write_table(t3, "Table_2")
 # -----------------------------------------------------------------------------
 s1 <- data.frame(rbind(
   c("Inclusion", "Age", "AGEP_A", "65-85 (85 = 85 and older)"),
-  c("Inclusion", "Swallowing problems, past 12 months", "VSLSWYR_A", "1 = yes"),
+  c("Inclusion", "Swallowing difficulties, past 12 months", "VSLSWYR_A", "1 = yes"),
   c("Outcome", "Care use, past 12 months", "VSLPA_A", "1 = yes vs. 2 = no"),
   c("M1", "Survey year", "file", "2025 vs. 2022"),
   c("M1", "Age", "AGEP_A", "65-74 (ref.), 75-84, 85+"),
@@ -386,10 +392,10 @@ s1 <- data.frame(rbind(
   c("M3", "Memory/concentration", "COGMEMDFF_A", "1 none (ref.), 2 some, 3-4 a lot/cannot do"),
   c("M4", "Seeing, hearing, walking/climbing steps, communicating",
     "VISIONDF_A, HEARINGDF_A, DIFF_A, COMDIFF_A", "2-4 any difficulty vs. 1 no difficulty"),
-  c("M5", "Severity", "VSLSWDIF_A", "2 'a lot' vs. 1 'a little' or 3 'somewhere in between'"),
+  c("M5", "Severity", "VSLSWDIF_A", "2 'a lot' vs. 1 'a little' or 3 'somewhere in between'; Table 1 and the additional analysis use three categories: 1 'a little' (ref.), 3 'somewhere in between', 2 'a lot'"),
   c("M5", "Duration", "VSLSWDYS_A", "2-6 >=7 days vs. 1 <7 days"),
   c("Other", "Voice, speech, language problems", "VSLVYR_A (2022) / VSLVYR1_A (2025), VSLSPYR_A, VSLLGYR_A",
-    "none = 1: swallowing problems only"),
+    "none = 1: swallowing difficulties only"),
   c("Other", "Self-reported interview", "AVAIL_A (2022), PROXYFLAG_A (2025)", "AVAIL_A = 1 / PROXYFLAG_A = 2"),
   c("Design", "Weight, strata, PSU", "WTFA_A, PSTRAT, PPSU", "WTFA_A / 2; strata and PSUs unchanged")))
 names(s1) <- c("block", "variable", "nhis_variable", "coding")
@@ -402,7 +408,7 @@ dd <- D[D$domain, ]
 s2 <- data.frame(variable = model_vars, n_missing = sapply(dd[, model_vars], function(x) sum(is.na(x))))
 s2 <- rbind(s2, data.frame(variable = "income (imputed)", n_missing = sum(is.na(dd$inc_lt200_1))))
 s2$pct_missing <- 100 * s2$n_missing / nrow(dd)
-s2 <- rbind(data.frame(variable = "Swallowing problems, aged 65+", n_missing = nrow(dd), pct_missing = 100),
+s2 <- rbind(data.frame(variable = "Swallowing difficulties, aged 65+", n_missing = nrow(dd), pct_missing = 100),
             s2[order(-s2$n_missing), ],
             data.frame(variable = "Complete for all model variables", n_missing = sum(dd$cc),
                        pct_missing = 100 * mean(dd$cc)))
@@ -460,7 +466,7 @@ for (k in seq_along(blocks)) for (v in blocks[[k]]) {
     adjusted_pct = a$est, pct_CI_lower = a$lo, pct_CI_upper = a$hi,
     difference_pp = c(NA, d$est), diff_CI_lower = c(NA, d$lo), diff_CI_upper = c(NA, d$hi))
 }
-write_table(do.call(rbind, s4), "Table_S7", 1)
+write_table(do.call(rbind, s4), "Table_S8", 1)
 
 # -----------------------------------------------------------------------------
 # Table S6
@@ -502,11 +508,11 @@ write_table(s4inc, "Table_S6")
 # -----------------------------------------------------------------------------
 # Estimates quoted in the text only (not submitted tables)
 # Care use by severity and stroke, in the analytic sample and among respondents
-# with swallowing problems only; speech or language problems by difficulty
+# with swallowing difficulties only; speech or language problems by difficulty
 # communicating.
 # -----------------------------------------------------------------------------
 chk <- list()
-for (pop in c("analytic sample", "swallowing problems only")) for (v in c("severe_alot", "stroke")) {
+for (pop in c("analytic sample", "swallowing difficulties only")) for (v in c("severe_alot", "stroke")) {
   D$sel <- (if (pop == "analytic sample") D$cc else D$cc_swal) & D[[v]] %in% 1
   q <- prop_ci(subset(svydesign(ids = ~psu, strata = ~strat, weights = ~w, nest = TRUE, data = D), sel))
   chk[[length(chk) + 1]] <- data.frame(population = pop, factor = v, n = sum(D$sel), n_care = sum(D$care[D$sel]),
@@ -544,7 +550,7 @@ write_table(rbind(s7, contrast), "Table_S5")
 # -----------------------------------------------------------------------------
 # Table S8
 # -----------------------------------------------------------------------------
-write_table(rbind(primary$diag, swal$diag, ref$diag, selfrep$diag, cog3$diag), "Table_S8", 3)
+write_table(rbind(primary$diag, swal$diag, ref$diag, selfrep$diag, cog3$diag), "Table_S9", 3)
 
 writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo.txt"))
 cat("Done. Results in", normalizePath(out_dir), "\n")

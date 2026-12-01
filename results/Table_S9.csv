@@ -1,0 +1,36 @@
+"analysis","model","n","n_care","parameters","converged","max_fitted"
+"Primary model","M1",1294,219,8,TRUE,0.326
+"Primary model","M2",1294,219,11,TRUE,0.421
+"Primary model","M3",1294,219,14,TRUE,0.492
+"Primary model","M4",1294,219,18,TRUE,0.609
+"Primary model","M5",1294,219,20,TRUE,0.902
+"Swallowing-specific outcome","M1",654,110,5,TRUE,0.298
+"Swallowing-specific outcome","M2",654,110,8,TRUE,0.449
+"Swallowing-specific outcome","M3",654,110,9,TRUE,0.411
+"Swallowing-specific outcome","M4",654,110,10,TRUE,0.492
+"Swallowing-specific outcome","M5",654,110,12,TRUE,0.826
+"Reference model","M1",1294,219,5,TRUE,0.242
+"Reference model","M2",1294,219,8,TRUE,0.409
+"Reference model","M3",1294,219,9,TRUE,0.524
+"Reference model","M4",1294,219,10,TRUE,0.505
+"Reference model","M5",1294,219,12,TRUE,0.686
+"Self-reported interviews only","M1",1198,196,8,TRUE,0.294
+"Self-reported interviews only","M2",1198,196,11,TRUE,0.497
+"Self-reported interviews only","M3",1198,196,14,TRUE,0.511
+"Self-reported interviews only","M4",1198,196,18,TRUE,0.604
+"Self-reported interviews only","M5",1198,196,20,TRUE,0.98
+"Cognition in three categories","M1",1294,219,8,TRUE,0.326
+"Cognition in three categories","M2",1294,219,11,TRUE,0.421
+"Cognition in three categories","M3",1294,219,13,TRUE,0.508
+"Cognition in three categories","M4",1294,219,17,TRUE,0.693
+"Cognition in three categories","M5",1294,219,19,TRUE,0.91
+"Adjusted for co-reported problems","M1",1294,219,9,TRUE,0.334
+"Adjusted for co-reported problems","M2",1294,219,12,TRUE,0.45
+"Adjusted for co-reported problems","M3",1294,219,15,TRUE,0.476
+"Adjusted for co-reported problems","M4",1294,219,19,TRUE,0.613
+"Adjusted for co-reported problems","M5",1294,219,21,TRUE,0.927
+"Swallowing difficulties only, primary blocks","M1",654,110,8,TRUE,0.346
+"Swallowing difficulties only, primary blocks","M2",654,110,11,TRUE,0.512
+"Swallowing difficulties only, primary blocks","M3",654,110,14,TRUE,0.462
+"Swallowing difficulties only, primary blocks","M4",654,110,18,TRUE,0.725
+"Swallowing difficulties only, primary blocks","M5",654,110,20,TRUE,1.13

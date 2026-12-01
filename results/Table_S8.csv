@@ -1,26 +1,38 @@
-"analysis","model","n","n_care","parameters","converged","max_fitted"
-"Table 2","M1",1294,219,8,TRUE,0.326
-"Table 2","M2",1294,219,11,TRUE,0.421
-"Table 2","M3",1294,219,14,TRUE,0.492
-"Table 2","M4",1294,219,18,TRUE,0.609
-"Table 2","M5",1294,219,20,TRUE,0.902
-"Table 3, swallowing problems only","M1",654,110,5,TRUE,0.298
-"Table 3, swallowing problems only","M2",654,110,8,TRUE,0.449
-"Table 3, swallowing problems only","M3",654,110,9,TRUE,0.411
-"Table 3, swallowing problems only","M4",654,110,10,TRUE,0.492
-"Table 3, swallowing problems only","M5",654,110,12,TRUE,0.826
-"Table 3, analytic sample","M1",1294,219,5,TRUE,0.242
-"Table 3, analytic sample","M2",1294,219,8,TRUE,0.409
-"Table 3, analytic sample","M3",1294,219,9,TRUE,0.524
-"Table 3, analytic sample","M4",1294,219,10,TRUE,0.505
-"Table 3, analytic sample","M5",1294,219,12,TRUE,0.686
-"Table S6","M1",1198,196,8,TRUE,0.294
-"Table S6","M2",1198,196,11,TRUE,0.497
-"Table S6","M3",1198,196,14,TRUE,0.511
-"Table S6","M4",1198,196,18,TRUE,0.604
-"Table S6","M5",1198,196,20,TRUE,0.98
-"Table S7","M1",1294,219,8,TRUE,0.326
-"Table S7","M2",1294,219,11,TRUE,0.421
-"Table S7","M3",1294,219,13,TRUE,0.508
-"Table S7","M4",1294,219,17,TRUE,0.693
-"Table S7","M5",1294,219,19,TRUE,0.91
+"model","factor","category","adjusted_pct","pct_CI_lower","pct_CI_upper","difference_pp","diff_CI_lower","diff_CI_upper"
+"M1","year2025","no",15.3,11.6,19,NA,NA,NA
+"M1","year2025","yes",19.2,15.8,22.7,3.9,-1.2,9
+"M1","age3","65-74",15.3,12.2,18.5,NA,NA,NA
+"M1","age3","75-84",21.1,16.3,25.9,5.8,0.1,11.4
+"M1","age3","85+",16.6,9.9,23.3,1.3,-6.2,8.8
+"M1","female","no",15.8,12,19.6,NA,NA,NA
+"M1","female","yes",18.6,15.4,21.8,2.8,-2.1,7.6
+"M1","educ3","Bachelor+",16.2,11.9,20.5,NA,NA,NA
+"M1","educ3","SomeCollege",19,14.8,23.3,2.8,-3.3,8.9
+"M1","educ3","HighSchoolOrLess",17,12.9,21.1,0.8,-5.3,6.8
+"M1","income",">=200%",17.9,14.8,21,NA,NA,NA
+"M1","income","<200%",16.6,12.3,20.9,-1.3,-6.6,4.1
+"M1","cost_barrier","no",17.1,14.6,19.7,NA,NA,NA
+"M1","cost_barrier","yes",21.5,10.8,32.2,4.4,-6.6,15.3
+"M2","stroke","no",15.8,13.3,18.2,NA,NA,NA
+"M2","stroke","yes",26,18.2,33.7,10.2,2.1,18.3
+"M2","hypertension","no",16.7,12.3,21.1,NA,NA,NA
+"M2","hypertension","yes",17.7,14.6,20.9,1,-4.5,6.5
+"M2","diabetes","no",17,14.1,19.9,NA,NA,NA
+"M2","diabetes","yes",18.8,13.6,24.1,1.8,-4.3,7.9
+"M3","dementia","no",17.2,14.7,19.7,NA,NA,NA
+"M3","dementia","yes",20.6,10.6,30.7,3.4,-6.8,13.7
+"M3","memory3","None",20.9,16.8,25,NA,NA,NA
+"M3","memory3","Some",14.7,11.7,17.8,-6.1,-11.2,-1.1
+"M3","memory3","ALotOrCannot",16.7,8.2,25.2,-4.2,-13.4,5.1
+"M4","seeing","no",20.3,16.7,23.9,NA,NA,NA
+"M4","seeing","yes",13.6,10.6,16.7,-6.6,-11.3,-2
+"M4","hearing","no",16.5,13.3,19.7,NA,NA,NA
+"M4","hearing","yes",18.7,14.9,22.4,2.2,-2.6,6.9
+"M4","mobility","no",15.8,11.6,19.9,NA,NA,NA
+"M4","mobility","yes",18.2,15.2,21.3,2.5,-2.7,7.6
+"M4","communication","no",19,16.1,21.8,NA,NA,NA
+"M4","communication","yes",11.8,7,16.5,-7.2,-12.7,-1.7
+"M5","severe_alot","no",15.7,12.9,18.4,NA,NA,NA
+"M5","severe_alot","yes",24.8,19.1,30.4,9.1,2.7,15.4
+"M5","duration7d","no",10.5,7.1,14,NA,NA,NA
+"M5","duration7d","yes",20.8,17.7,24,10.3,5.7,14.9

@@ -1,0 +1,6 @@
+"analysis","model","n","n_care","parameters","converged","max_fitted"
+"Severity in three categories","M1",1294,219,8,TRUE,0.326
+"Severity in three categories","M2",1294,219,11,TRUE,0.421
+"Severity in three categories","M3",1294,219,14,TRUE,0.492
+"Severity in three categories","M4",1294,219,18,TRUE,0.609
+"Severity in three categories","M5",1294,219,21,TRUE,0.913

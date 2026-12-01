@@ -2,7 +2,7 @@
 # Figure 2. Factors associated with care use (forest plot)
 # Reads the finished result files; nothing is re-estimated.
 #   Draft final/Results/Figure_2.csv  prevalence ratios (entry model of each block)
-#   Draft final/Results/Table_S7.csv  adjusted proportions with care use
+#   Draft final/Results/Table_S8.csv  adjusted proportions with care use
 # Output: Draft final/Tabellen und Abbildungen/Figure_2.png (300 dpi) and, on macOS, Figure_2.pdf
 # Base R graphics only, no additional packages.
 # =============================================================================
@@ -10,9 +10,9 @@ data_dir <- Sys.getenv("NHIS_DIR", "~/Desktop/NHAT")
 res_dir  <- file.path(data_dir, "Draft final", "Results")
 fig_dir  <- file.path(data_dir, "Draft final", "Tabellen und Abbildungen")
 t2 <- read.csv(file.path(res_dir, "Figure_2.csv"))
-s3 <- read.csv(file.path(res_dir, "Table_S7.csv"))
+s3 <- read.csv(file.path(res_dir, "Table_S8.csv"))
 
-# term in Figure_2.csv -> label, and factor / category / reference in Table S7
+# term in Figure_2.csv -> label, and factor / category / reference in Table S8
 m <- as.data.frame(rbind(
   c("year2025",              "Survey year 2025 (ref. 2022)",                      "year2025",      "yes",              "no"),
   c("age375-84",             "Age 75–84 years (ref. 65–74)",            "age3",          "75-84",            "65-74"),
@@ -33,7 +33,7 @@ m <- as.data.frame(rbind(
   c("mobility",              "Difficulty walking or climbing steps",              "mobility",      "yes",              "no"),
   c("communication",         "Difficulty communicating",                          "communication", "yes",              "no"),
   c("severe_alot",           "Severity “a lot”",                        "severe_alot",   "yes",              "no"),
-  c("duration7d",            "Problems on ≥7 days",                          "duration7d",    "yes",              "no")),
+  c("duration7d",            "Difficulties on ≥7 days",                          "duration7d",    "yes",              "no")),
   stringsAsFactors = FALSE)
 names(m) <- c("term", "label", "factor", "cat", "ref")
 block_title <- c(M1 = "Sociodemographics and access", M2 = "Vascular factors", M3 = "Cognition",

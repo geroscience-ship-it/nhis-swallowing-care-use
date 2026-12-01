@@ -1,0 +1,4 @@
+"population","n","n_care","care_pct","care_CI_lower","care_CI_upper"
+"Valid response on care use",1340,226,17.4,15.1,20
+"Analytic sample (complete data)",1294,219,17.4,15.1,20.1
+"Excluded for missing model variables",46,7,16.2,7,33.1
